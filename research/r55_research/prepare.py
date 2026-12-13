@@ -4,13 +4,14 @@ import json
 import os
 import sys
 from pathlib import Path
+
 import numpy as np
 
 dst = Path(__file__).resolve().parent
 os.chdir(dst.parent / "r54_research")
 sys.path.insert(0, os.getcwd())
-from model import X, F, ARMS, keys, D, table
-from novelty.compare import schedules, SCHEDULES
+from model import ARMS, D, F, keys, table
+from novelty.compare import SCHEDULES, schedules
 
 cost = np.load("novelty/cells.npz")["costs"]
 excluded = F["old_first"] + [877] + [a for f in (False, True) for a, _ in keys(f)]
