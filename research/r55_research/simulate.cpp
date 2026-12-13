@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdint>
 #include <fstream>
+#include <string>
 #include <vector>
 using namespace std;
 struct RNG {
@@ -53,16 +54,21 @@ int classify(array<int, 1024> &f) {
       }
   return int(max_element(f.begin() + 1, f.end()) - f.begin());
 }
-int main() {
-  ifstream in("tmp/jobs.txt");
-  ofstream out("out/reference.csv");
+int main(int argc, char **argv) {
+  bool rep = argc == 2 && string(argv[1]) == "--replicate";
+  assert(argc == 1 || rep);
+  int nmask = rep ? 144 : 24;
+  ifstream in(rep ? "tmp/replica.txt" : "tmp/jobs.txt");
+  ofstream out(rep ? "out/replica.csv" : "out/reference.csv");
   assert(in && out);
   out << "case,mask,profile,ni,no,hits,parity_sign_sum\n";
   RNG rng;
-  for (int z = 0; z < 30 * 24; z++) {
+  if (rep)
+    rng.s = 55005;
+  for (int z = 0; z < (rep ? 12 : 30) * nmask; z++) {
     int idx, a;
     in >> idx >> a;
-    assert(in && a > 0 && a < 1024 && idx == z / 24);
+    assert(in && a > 0 && a < 1024 && idx == (rep ? 18 : 0) + z / nmask);
     array<int, 2048> state;
     for (int x = 0; x < 2048; x++)
       state[x] = x;

@@ -15,3 +15,4 @@ tmp/sim
 "$PY" checks.py
 "$PY" refined.py
 "$PY" statecheck.py
+"$PY" replicate.py
