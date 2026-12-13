@@ -1,0 +1,242 @@
+[
+  {
+    "group": "main",
+    "policy": "carry",
+    "schedule": "separate",
+    "cz": 6290.0,
+    "depth": 8270.0,
+    "h": [
+      470.625,
+      467.1421875
+    ],
+    "visibility": [
+      0.31763124466039255,
+      0.3239098331358747
+    ],
+    "correct": [
+      71520,
+      72085
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "main",
+    "policy": "carry",
+    "schedule": "forward_inverse",
+    "cz": 4880.0,
+    "depth": 6276.0,
+    "h": [
+      329.3375,
+      325.4109375
+    ],
+    "visibility": [
+      0.41912775265946217,
+      0.42777608232677605
+    ],
+    "correct": [
+      80647,
+      80467
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "main",
+    "policy": "carry",
+    "schedule": "inverse_forward",
+    "cz": 4850.0,
+    "depth": 6268.0,
+    "h": [
+      330.98125,
+      328.003125
+    ],
+    "visibility": [
+      0.4181149765974346,
+      0.4260065015638129
+    ],
+    "correct": [
+      80573,
+      80444
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "main",
+    "policy": "mirror",
+    "schedule": "separate",
+    "cz": 6396.0,
+    "depth": 7455.0,
+    "h": [
+      439.1109375,
+      436.5171875
+    ],
+    "visibility": [
+      0.3362828530197247,
+      0.34219999004889246
+    ],
+    "correct": [
+      75144,
+      75283
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "main",
+    "policy": "mirror",
+    "schedule": "forward_inverse",
+    "cz": 4859.0,
+    "depth": 5654.0,
+    "h": [
+      308.1296875,
+      305.359375
+    ],
+    "visibility": [
+      0.4362224865965937,
+      0.4440003322085303
+    ],
+    "correct": [
+      81087,
+      80989
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "main",
+    "policy": "mirror",
+    "schedule": "inverse_forward",
+    "cz": 4856.0,
+    "depth": 5508.0,
+    "h": [
+      309.609375,
+      307.20625
+    ],
+    "visibility": [
+      0.4354425593936863,
+      0.44311829114057877
+    ],
+    "correct": [
+      81021,
+      80898
+    ],
+    "denom": 81920
+  },
+  {
+    "group": "related",
+    "policy": "carry",
+    "schedule": "separate",
+    "cz": 6826.0,
+    "depth": 8895.0,
+    "h": [
+      512.50390625,
+      510.91015625
+    ],
+    "visibility": [
+      0.290473402062843,
+      0.2951888829800035
+    ],
+    "correct": [
+      26919,
+      27164
+    ],
+    "denom": 32768
+  },
+  {
+    "group": "related",
+    "policy": "carry",
+    "schedule": "forward_inverse",
+    "cz": 5091.0,
+    "depth": 6623.5,
+    "h": [
+      355.703125,
+      352.3046875
+    ],
+    "visibility": [
+      0.3965445563854936,
+      0.4043935481252844
+    ],
+    "correct": [
+      32060,
+      32033
+    ],
+    "denom": 32768
+  },
+  {
+    "group": "related",
+    "policy": "carry",
+    "schedule": "inverse_forward",
+    "cz": 5039.0,
+    "depth": 6685.5,
+    "h": [
+      361.2578125,
+      361.3203125
+    ],
+    "visibility": [
+      0.39228967467475373,
+      0.3974200358227056
+    ],
+    "correct": [
+      31937,
+      31873
+    ],
+    "denom": 32768
+  },
+  {
+    "group": "related",
+    "policy": "mirror",
+    "schedule": "separate",
+    "cz": 6538.0,
+    "depth": 8063.0,
+    "h": [
+      467.03125,
+      464.73046875
+    ],
+    "visibility": [
+      0.3169833126558188,
+      0.32252020749613586
+    ],
+    "correct": [
+      29204,
+      29333
+    ],
+    "denom": 32768
+  },
+  {
+    "group": "related",
+    "policy": "mirror",
+    "schedule": "forward_inverse",
+    "cz": 4942.0,
+    "depth": 5968.0,
+    "h": [
+      326.4296875,
+      324.375
+    ],
+    "visibility": [
+      0.4200552084787941,
+      0.42712520806189475
+    ],
+    "correct": [
+      32349,
+      32301
+    ],
+    "denom": 32768
+  },
+  {
+    "group": "related",
+    "policy": "mirror",
+    "schedule": "inverse_forward",
+    "cz": 4934.0,
+    "depth": 6027.5,
+    "h": [
+      330.484375,
+      328.0
+    ],
+    "visibility": [
+      0.4170024995205764,
+      0.4245697820399932
+    ],
+    "correct": [
+      32311,
+      32271
+    ],
+    "denom": 32768
+  }
+]
