@@ -1,0 +1,3 @@
+# Post hoc check after the first report
+
+The original 24-mask forecast lost to the fitted depth baseline on average absolute error. Keep this result. Its assumed period distribution has lower mean Hamming weight than the test sample. This suggests sensitivity to which masks are averaged. Without fitting any new parameters, compute the model average over the entire eligible population excluding old R53/R54 masks and the 24 calibration masks. This population contains the held-out masks but the computation will not use which eligible masks were actually drawn, nor any outcomes. It is an exploratory finite-population forecast, not a second blind test. Compare the mean-exposure and independent-competitor proxies on the same distribution. Report negative results.
