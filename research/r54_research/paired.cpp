@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdint>
 #include <fstream>
+#include <string>
 using namespace std;
 struct Random {
   uint64_t x;
@@ -59,9 +60,12 @@ struct Channel {
     return {pred, filtered};
   }
 };
-int main() {
-  ifstream in("out/model.txt");
-  ofstream res("out/paired.csv"), checks("out/replay.txt");
+int main(int argc, char **argv) {
+  bool fresh = argc == 2 && string(argv[1]) == "--fresh";
+  assert(argc == 1 || fresh);
+  string dir = fresh ? "out/fresh/" : "out/";
+  ifstream in(dir + "model.txt");
+  ofstream res(dir + "paired.csv"), checks(dir + "replay.txt");
   res << "power,key,epoch,arm,rate,n,correct,width\n";
   Channel channels[4];
   for (auto &c : channels) {
@@ -70,7 +74,7 @@ int main() {
         in >> v;
     c.init();
   }
-  Random rng{54002};
+  Random rng{fresh ? 54005ULL : 54002ULL};
   for (int setting = 0; setting < 448; setting++) {
     static int table[1024];
     if (setting % 64 == 0)

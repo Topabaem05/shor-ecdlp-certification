@@ -5,9 +5,9 @@ import numpy as np
 from model import ARMS, OUT, RATES, D, F, X, keys, synth, table, write
 
 
-def path(pair, p):
+def path(pair, p, K):
     left, right, B = pair
-    A = np.array([a for a, b in keys()])
+    A = np.array([a for a, b in K])
     perm = X[None, :] ^ A[:, None]
     # The second call has translated inputs. Compare its two partner paths
     # at identical a and swapped original x. Input differences remain a.
@@ -36,11 +36,13 @@ def path(pair, p):
     return controls, H
 
 
-def run():
-    K = keys()
-    write("keys.json", K)
+def run(fresh=False):
+    folder = OUT / "fresh" if fresh else OUT
+    folder.mkdir(exist_ok=True)
+    K = keys(fresh)
+    write("keys.json", K, folder)
     results = []
-    with (OUT / "model.txt").open("w") as f:
+    with (folder / "model.txt").open("w") as f:
         for ch in F["channels"].values():
             print(*np.ravel(ch), file=f)
         for d in D:
@@ -48,7 +50,7 @@ def run():
             print(*p[:1024], file=f)
             vis = []
             for arm in ARMS:
-                c, h = path(synth(p, arm), p)
+                c, h = path(synth(p, arm), p, K)
                 v = np.array(
                     [np.power(1 - 2 * r, h + c[:, None]).mean(1) for r in RATES]
                 ).T
@@ -71,8 +73,9 @@ def run():
                 print(d, n, a, b, int(p[a]) ^ b, file=f)
                 for v in vis:
                     print(*v[n], file=f)
-    write("phase.json", results)
+    write("phase.json", results, folder)
 
 
 if __name__ == "__main__":
     run()
+    run(True)

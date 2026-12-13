@@ -15,8 +15,8 @@ OUT = Path("out")
 OUT.mkdir(exist_ok=True)
 
 
-def write(name, data):
-    (OUT / name).write_text(json.dumps(data, indent=1, allow_nan=False) + "\n")
+def write(name, data, folder=OUT):
+    (folder / name).write_text(json.dumps(data, indent=1, allow_nan=False) + "\n")
 
 
 def field_product(x, y):
@@ -38,11 +38,12 @@ def table(d):
     return p
 
 
-def keys():
-    rng = np.random.default_rng(54001)
-    a = rng.choice(
-        np.setdiff1d(np.arange(1, 1024), F["old_first"] + [877]), 64, replace=False
-    )
+def keys(fresh=False):
+    excluded = F["old_first"] + [877]
+    if fresh:
+        excluded += [a for a, b in keys(False)]
+    rng = np.random.default_rng(54004 if fresh else 54001)
+    a = rng.choice(np.setdiff1d(np.arange(1, 1024), excluded), 64, replace=False)
     return list(zip(a.tolist(), rng.integers(0, 1024, 64).tolist()))
 
 

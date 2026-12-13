@@ -6,11 +6,11 @@ import numpy as np
 from model import OUT, RATES, D, write
 
 
-def collect(column=6):
+def collect(column=6, folder=OUT):
     r = json.loads((OUT / "routing.json").read_text())
-    p = json.loads((OUT / "phase.json").read_text())
+    p = json.loads((folder / "phase.json").read_text())
     assert len(r) == 14 and len(p) == 896
-    raw = np.loadtxt(OUT / "paired.csv", delimiter=",", skiprows=1, dtype=int)
+    raw = np.loadtxt(folder / "paired.csv", delimiter=",", skiprows=1, dtype=int)
     assert np.array_equal(
         raw[:, :6],
         list(itertools.product(D, range(64), range(4), range(2), range(4), [64, 256])),
@@ -76,3 +76,5 @@ def collect(column=6):
 if __name__ == "__main__":
     write("summary.json", collect())
     write("width.json", collect(7))
+    for col, name in [(6, "summary.json"), (7, "width.json")]:
+        write(name, collect(col, OUT / "fresh"), OUT / "fresh")
