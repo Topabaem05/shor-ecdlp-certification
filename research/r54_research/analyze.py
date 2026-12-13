@@ -6,7 +6,7 @@ import numpy as np
 from model import OUT, RATES, D, write
 
 
-def collect():
+def collect(column=6):
     r = json.loads((OUT / "routing.json").read_text())
     p = json.loads((OUT / "phase.json").read_text())
     assert len(r) == 14 and len(p) == 896
@@ -16,7 +16,8 @@ def collect():
         list(itertools.product(D, range(64), range(4), range(2), range(4), [64, 256])),
     )
     assert raw[:, 6].min() >= 0 and raw[:, 6].max() <= 64
-    hits = raw[:, 6].reshape(7, 64, 4, 2, 4, 2)
+    assert np.all((raw[:, 7] >= raw[:, 6]) & (raw[:, 7] <= 64))
+    hits = raw[:, column].reshape(7, 64, 4, 2, 4, 2)
     assert np.array_equal(hits[:, :, :, 0, 0], hits[:, :, :, 1, 0])
     acc = np.array([z["acc"] for z in p]).reshape(7, 2, 64)
     boot = np.random.default_rng(54003).integers(0, 64, (20000, 64))
@@ -74,3 +75,4 @@ def collect():
 
 if __name__ == "__main__":
     write("summary.json", collect())
+    write("width.json", collect(7))

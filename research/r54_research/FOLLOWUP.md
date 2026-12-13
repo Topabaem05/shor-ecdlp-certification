@@ -1,0 +1,5 @@
+# Exploratory follow-up, after the R54 primary run
+
+1. Compute the second mask explicitly with one exact E(0) observation for every score. Compare the entire primary count file with the original commit. Additionally let the ranker discard any candidate requiring a second mask outside the advertised ten-bit width. This extra filter was introduced after seeing the primary results.
+2. Keep all logical CCX and CX phase locations for simulation. Separately test a four-CX implementation of each CCX that adds a control-only phase. Estimate routing cost on the original seed set, then report a separate 16-compilation budget per exponent at level 3. It preserves the marginal period distribution under the stated model, not the full unitary.
+3. Freeze a second sample of 64 disjoint first masks with seed 54004, after excluding all previous first masks. Replicate the exploratory width result under an independent random stream 54005. Use the same dates, powers, rates, 256 and 64 rows. Report it separately even if it deteriorates. Do not select the best dates.

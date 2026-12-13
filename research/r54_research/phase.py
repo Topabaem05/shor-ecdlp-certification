@@ -45,6 +45,7 @@ def run():
             print(*np.ravel(ch), file=f)
         for d in D:
             p = table(d)
+            print(*p[:1024], file=f)
             vis = []
             for arm in ARMS:
                 c, h = path(synth(p, arm), p)
@@ -67,7 +68,7 @@ def run():
                     )
                 print(d, arm, h.mean(), v[:, 2].mean(), flush=True)
             for n, (a, b) in enumerate(K):
-                print(d, n, a, file=f)
+                print(d, n, a, b, int(p[a]) ^ b, file=f)
                 for v in vis:
                     print(*v[n], file=f)
     write("phase.json", results)

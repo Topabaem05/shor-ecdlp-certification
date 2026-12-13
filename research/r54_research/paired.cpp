@@ -1,5 +1,6 @@
 // Simulator for the fixed classroom experiment. The ranker sees only the
-// observed rows and calibration.
+// observed rows and calibration. The exploratory width filter also sees E(0)
+// and the public table.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -29,7 +30,8 @@ struct Channel {
           bias[k] *= (p[1][i] - p[0][i]);
     }
   }
-  int classify(const int *input, int n) const {
+  pair<int, int> classify(const int *input, int n, const int *table,
+                          int e0) const {
     int h[1024];
     copy(input, input + 1024, h);
     for (int b = 1; b < 1024; b *= 2)
@@ -40,21 +42,27 @@ struct Channel {
           h[l + b] = u - v;
         }
     double best = -1e9;
-    int pred = 0;
+    int pred = 0, filtered = 0;
+    double best2 = -1e9;
     for (int k = 1; k < 1024; k++) {
       double z = h[k] - n * bias[k];
+      if (z > best2 && (e0 ^ table[k]) < 1024) {
+        best2 = z;
+        filtered = k;
+      }
       if (z > best) {
         best = z;
         pred = k;
       }
     }
-    return pred;
+    assert(pred && filtered);
+    return {pred, filtered};
   }
 };
 int main() {
   ifstream in("out/model.txt");
   ofstream res("out/paired.csv"), checks("out/replay.txt");
-  res << "power,key,epoch,arm,rate,n,correct\n";
+  res << "power,key,epoch,arm,rate,n,correct,width\n";
   Channel channels[4];
   for (auto &c : channels) {
     for (auto &row : c.p)
@@ -64,8 +72,13 @@ int main() {
   }
   Random rng{54002};
   for (int setting = 0; setting < 448; setting++) {
-    int power, id, a;
-    in >> power >> id >> a;
+    static int table[1024];
+    if (setting % 64 == 0)
+      for (int &u : table)
+        in >> u;
+    int power, id, a, b, e0;
+    in >> power >> id >> a >> b >> e0;
+    assert((e0 ^ table[a]) == b);
     assert(a > 0 && a < 1024);
     double signals[2][4];
     for (auto &arm : signals)
@@ -74,7 +87,7 @@ int main() {
     assert(in.good());
     for (int epoch = 0; epoch < 4; epoch++) {
       auto &c = channels[epoch];
-      int correct[2][4][2] = {};
+      int correct[2][4][2] = {}, bonus[2][4][2] = {};
       for (int rep = 0; rep < 64; rep++) {
         int uniform[256], even[256];
         double draw[256];
@@ -93,16 +106,18 @@ int main() {
           }
         }
         for (int arm = 0; arm < 2; arm++)
-
           for (int r = 0; r < 4; r++) {
             int h[1024] = {};
             for (int i = 0; i < 256; i++) {
               h[draw[i] < signals[arm][r] ? even[i] : uniform[i]]++;
               if (i == 63 || i == 255) {
-                int p = c.classify(h, i + 1);
-                correct[arm][r][i == 255] += p == a;
+                auto [p, q] = c.classify(h, i + 1, table, e0);
+                int second = e0 ^ table[p], second2 = e0 ^ table[q];
+                correct[arm][r][i == 255] += (p == a && second == b);
+                bonus[arm][r][i == 255] += (q == a && second2 == b);
                 if (epoch == setting % 4 && rep == 0 && r == 2 && i == 63) {
-                  checks << setting << " " << epoch << " " << arm << " " << p;
+                  checks << setting << " " << epoch << " " << arm << " " << p
+                         << " " << q;
                   for (int j = 0; j < 1024; j++)
                     for (int l = 0; l < h[j]; l++)
                       checks << " " << j;
@@ -113,11 +128,11 @@ int main() {
           }
       }
       for (int arm = 0; arm < 2; arm++)
-
         for (int r = 0; r < 4; r++)
           for (int k = 0; k < 2; k++)
             res << power << "," << id << "," << epoch << "," << arm << "," << r
-                << "," << (k ? 256 : 64) << "," << correct[arm][r][k] << "\n";
+                << "," << (k ? 256 : 64) << "," << correct[arm][r][k] << ","
+                << bonus[arm][r][k] << "\n";
     }
   }
 }
